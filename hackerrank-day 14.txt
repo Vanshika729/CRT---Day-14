@@ -1,0 +1,188 @@
+//Q1-solve me first
+int solveMeFirst(int a, int b) {
+ return a+b;
+}
+
+//Q2-Simple Array Sum
+class Result {
+
+    /*
+     * Complete the 'simpleArraySum' function below.
+     *
+     * The function is expected to return an INTEGER.
+     * The function accepts INTEGER_ARRAY ar as parameter.
+     */
+
+    public static int simpleArraySum(List<Integer> ar) {
+    int sum=0;
+    for(int i=0;i<ar.size();i++){
+        sum=sum+ar.get(i);
+    }
+    return sum;
+
+    }
+
+}
+
+//Q3-Compare the Triplets
+public static List<Integer> compareTriplets(List<Integer> a, List<Integer> b) {
+        int asum=0;
+        int bsum=0;
+        for(int i=0;i<a.size();i++){
+            if(a.get(i)>b.get(i)){
+                asum++;
+            }
+            if(a.get(i)<b.get(i)){
+                bsum++;
+            }
+        }
+        List<Integer> n=new ArrayList();
+        n.add(asum);
+        n.add(bsum);
+        return n;
+    }
+
+//Q4-A Very Big Sum
+public static long aVeryBigSum(List<Long> ar) {
+        long sum=0;
+        for(int i=0;i<ar.size();i++){
+            sum=sum+ar.get(i);
+        }
+        return sum;
+    }
+
+//Q5-Plus Minus
+public static void plusMinus(List<Integer> arr) {
+    double p=0;
+    double n=0;
+    double ze=0;
+    int si=arr.size();
+    for(int i=0;i<arr.size();i++){
+        if(arr.get(i)<0){
+            n++;
+        }
+        else if(arr.get(i)>0){
+            p++;
+        }
+        else{
+            ze++;
+        }
+    }
+    System.out.println(p/si);
+    System.out.println(n/si);
+    System.out.println(ze/si);
+    }
+
+//Q6-Staircase
+public static void staircase(int n) {
+    for(int i=n;i>=1;i--){
+        for(int j=1;j<i;j++){
+            System.out.print(" ");
+        }
+        for(int j=0;j<=n-i;j++) {
+                System.out.print("#");
+            }
+            System.out.println();
+    }
+    }
+
+//Q7-Mini Max Sum
+ public static void miniMaxSum(List<Integer> arr) {
+        int max=arr.get(0);
+        int min=arr.get(0);
+        long minsum=0;
+        long maxsum=0;
+        long maximum=0;
+    for(int i=0;i<arr.size();i++){
+        maximum=maximum+arr.get(i);
+    }
+    for(int i=0;i<arr.size();i++){
+        if(arr.get(i)<min){
+            min=arr.get(i);
+        }
+        if(arr.get(i)>max){
+            max=arr.get(i);
+        }
+    }
+    minsum=maximum-max;
+    maxsum=maximum-min;
+    System.out.println(minsum+" "+maxsum);
+
+    }
+
+//Q8-Birthday Cake Candles
+public static int birthdayCakeCandles(List<Integer> candles) {
+    int max=candles.get(0);
+    int count=0;
+    for(int i=0;i<candles.size();i++){
+        if(candles.get(i)>max){
+            max=candles.get(i);
+        }
+    }
+    for(int i=0;i<candles.size();i++){
+        if(max==candles.get(i)){
+            count++;
+        }
+    }return count;
+    }
+
+//Q9-Diagonal Difference
+//1st approach
+    public static int diagonalDifference(List<List<Integer>> arr) {
+         int sum1=0;
+         int sum2=0;
+         int diff=0;
+     for(int i=0;i<arr.size();i++){
+         for(int j=0;j<arr.size();j++){
+             if(i==j){
+                 sum1=sum1+(arr.get(i).get(j));
+             }
+         }
+     }
+     for(int i=arr.size()-1;i>=0;i--){
+         for(int j=arr.size()-1;j>=0;j--){
+             if((i+j)==arr.size()-1){
+                 sum2=sum2+(arr.get(i).get(j));
+             }
+         }
+     }
+     diff=sum2-sum1;
+     if(diff<0){
+         diff=diff*-1;
+     }
+     return diff;
+    
+
+//2nd approach
+    int sum1=0;
+    int sum2=0;
+    for(int i=0;i<arr.size();i++){
+        sum1=sum1+arr.get(i).get(i);
+        sum2=sum2+arr.get(i).get(arr.size()-i-1);
+    }
+    int diff=sum2-sum1;
+    if(diff<0){
+        diff=diff*-1;
+    }
+    return diff;
+    }
+
+//Q10-Time Conversion
+public static String timeConversion(String s) {
+    if(s.endsWith("AM")){
+         if(s.substring(0,2).equals("12")){
+            s=s.replace("12", "00");
+         }   
+         s=s.replace("AM", "");         
+    }
+    if(s.endsWith("PM")){
+        if(!s.substring(0,2).equals("12")){
+            int number=Integer.parseInt(s.substring(0,2));
+            int add=12;
+            number=number+add;
+            s=s.replace(s.substring(0,2), String.valueOf(number));
+         } 
+         s=s.replace("PM", ""); 
+    }
+        return s;
+    }
